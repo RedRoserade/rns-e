@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Effects
+import QtQuick.Controls
 
 import "../"
 
-Shape {
+Item {
     id: half
 
     enum State {
@@ -39,11 +40,12 @@ Shape {
 
     readonly property int state: quadrantState(half.corner)
 
-    readonly property real angle: Math.asin(height / radius)
-    readonly property real angleDegrees: (angle * 180) / Math.PI
+    readonly property int quadrantVerticalSpacing: Theme.quadrantChipVerticalInset
 
-    preferredRendererType: Shape.CurveRenderer
-    clip: true
+    readonly property int quadrantHeight: half.height - (half.quadrantVerticalSpacing * 2) - (Theme.quadrantChipHeight + Theme.quadrantChipVerticalInset)
+
+    readonly property real angle: Math.asin(half.quadrantHeight / radius)
+    readonly property real angleDegrees: (angle * 180) / Math.PI
 
     width: radius - (radius * Math.cos(angle)) + thickness
 
@@ -55,86 +57,12 @@ Shape {
 
     readonly property color indicatorColor: state == Quadrant.State.Active ? Theme.accent : state == Quadrant.State.Inactive ? Theme.accentDim : Theme.disabled
 
-    readonly property color buttonColor: state == Quadrant.State.Active ? Theme.accentDim : Qt.darker(Theme.disabled, 2)
-
-    // Component.onCompleted: {
-    //     console.log("quadrant cx=", half.cx, "cy=", half.cy);
-    // }
-
-    // The button
-    ShapePath {
-        fillColor: "#333"
-
-        fillGradient: RadialGradient {
-            centerX: half.cx
-            centerY: half.cy
-            centerRadius: half.radius + half.thickness
-            focalRadius: half.radius - half.thickness * 8
-
-            focalX: centerX
-            focalY: centerY
-
-            GradientStop {
-                position: 0.75
-                color: buttonColor
-
-                Behavior on color {
-                    ColorAnimation {
-                        duration: Theme.animMs
-                    }
-                }
-            }
-            GradientStop {
-                position: 1.0
-                color: Qt.darker(buttonColor, 2)
-
-                Behavior on color {
-                    ColorAnimation {
-                        duration: Theme.animMs
-                    }
-                }
-            }
-        }
-
-        strokeColor: "transparent"
-
-        startX: 0
-        startY: 0
-
-        PathAngleArc {
-            centerX: half.cx
-            centerY: half.cy
-
-            radiusX: half.radius + half.indicatorThickness
-            radiusY: half.radius + half.indicatorThickness
-
-            startAngle: half.angleDegrees * -1
-            sweepAngle: half.angleDegrees
-        }
-
-        PathLine {
-            relativeX: half.thickness
-            relativeY: 0
-        }
-
-        PathLine {
-            relativeX: 0
-            y: 0
-        }
-
-        PathLine {
-            x: 0
-            relativeY: 0
-        }
-    }
-
     Shape {
-
+        id: indicator
         preferredRendererType: Shape.CurveRenderer
 
         // The indicator
         ShapePath {
-            id: indicator
 
             fillColor: "transparent"
             strokeColor: half.indicatorColor
@@ -146,6 +74,7 @@ Shape {
             }
 
             strokeWidth: half.indicatorThickness
+            capStyle: ShapePath.RoundCap
 
             startX: 0
             startY: 0
@@ -157,8 +86,8 @@ Shape {
                 radiusX: half.radius + half.indicatorThickness / 2
                 radiusY: half.radius + half.indicatorThickness / 2
 
-                startAngle: half.angleDegrees * -1 - 5
-                sweepAngle: half.angleDegrees + 5
+                startAngle: half.angleDegrees * -1
+                sweepAngle: half.angleDegrees
             }
         }
 
@@ -173,12 +102,57 @@ Shape {
 
             blurMax: 8
         }
+
+        transform: [
+            Scale {
+                xScale: half.flipX ? -1 : 1
+                origin.x: half.width / 2
+                yScale: half.flipY ? -1 : 1
+                origin.y: half.height / 2
+            },
+            Translate {
+                y: half.quadrantVerticalSpacing * (half.flipY ? 1 : -1)
+            }
+        ]
     }
 
-    transform: Scale {
-        xScale: half.flipX ? -1 : 1
-        origin.x: half.width / 2
-        yScale: half.flipY ? -1 : 1
-        origin.y: half.height / 2
+    Label {
+        id: label
+
+        // Hide the chip if there is no associated corner function
+        visible: !!ui.corners[half.corner]
+
+        // Properly anchor the label to the associated
+        anchors.top: half.flipY ? undefined : half.top
+        anchors.topMargin: half.flipY ? undefined : Theme.quadrantChipVerticalInset
+
+        anchors.bottom: half.flipY ? half.bottom : undefined
+        anchors.bottomMargin: half.flipY ? Theme.quadrantChipVerticalInset : undefined
+
+        anchors.right: half.flipX ? undefined : half.right
+        anchors.rightMargin: half.flipX ? undefined : Theme.quadrantChipHorizontalInset
+
+        anchors.left: half.flipX ? half.left : undefined
+        anchors.leftMargin: half.flipX ? Theme.quadrantChipHorizontalInset : undefined
+
+        leftPadding: Theme.quadrantChipHorizontalPadding
+        rightPadding: Theme.quadrantChipHorizontalPadding
+
+        height: Theme.quadrantChipHeight
+        verticalAlignment: Text.AlignVCenter
+
+        text: ui.corners[half.corner]
+        color: half.state == Quadrant.State.Active ? "black" : Theme.quadrantChipLabel
+
+        font.pixelSize: Theme.quadrantLabelFontSize
+
+        background: Rectangle {
+
+            radius: 12
+            border.width: 1
+
+            color: half.state == Quadrant.State.Active ? Theme.accent : Theme.quadrantChipBackground
+            border.color: half.state == Quadrant.State.Active ? Theme.accent : Theme.quadrantChipBorder
+        }
     }
 }

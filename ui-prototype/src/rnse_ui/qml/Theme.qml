@@ -9,7 +9,7 @@ import QtQuick
 QtObject {
     id: theme
 
-    readonly property int barHeight: 40
+    readonly property int barHeight: 48
 
     readonly property int panelVerticalPaddingPx: 40
     readonly property int panelHorizontalPaddingPx: 20
@@ -103,4 +103,16 @@ QtObject {
 
     readonly property int fontSizeSubtitle: 24
     readonly property int fontSizeBody: 20
+
+    // Quadrants
+    readonly property int quadrantLabelFontSize: 18
+
+    readonly property color quadrantChipBackground: "#141414"
+    readonly property color quadrantChipBorder: "#262626"
+    readonly property color quadrantChipLabel: "#d4d4d4"
+
+    readonly property int quadrantChipHeight: 40
+    readonly property int quadrantChipVerticalInset: 6
+    readonly property int quadrantChipHorizontalInset: 10
+    readonly property int quadrantChipHorizontalPadding: 14
 }

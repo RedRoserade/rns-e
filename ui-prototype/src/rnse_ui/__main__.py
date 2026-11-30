@@ -14,6 +14,7 @@ in real 800x480 pixels and should stay that way.
 import argparse
 import sys
 from pathlib import Path
+import logging
 
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QGuiApplication
@@ -23,6 +24,8 @@ from PySide6.QtQuick import QQuickWindow
 from .fonts import audi_sans_available
 from .panel import KeyboardPanel, PanelEvent
 from .ui_state import UiState
+
+logger = logging.getLogger("rnse_ui")
 
 QML_DIR = Path(__file__).parent / "qml"
 
@@ -45,6 +48,10 @@ def main() -> int:
         metavar="PNG",
         help="save the window to PNG after --play, then quit",
     )
+
+    logging.basicConfig(level=logging.INFO)
+    logging.getLogger("rnse_ui").setLevel(logging.DEBUG)
+
     args, qt_args = parser.parse_known_args()
 
     app = QGuiApplication([sys.argv[0], *qt_args])
@@ -58,15 +65,21 @@ def main() -> int:
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("ui", ui)
     engine.rootContext().setContextProperty("fullscreen", args.fullscreen)
-    engine.rootContext().setContextProperty(
-        "audiSans", audi_sans_available(QML_DIR / "fonts")
-    )
+
+    # Check if Audi Sans is available, and use it if it is.
+    use_audi_sans = audi_sans_available(QML_DIR / "fonts")
+    logger.debug("use_audi_sans=%s", use_audi_sans)
+    engine.rootContext().setContextProperty("audiSans", use_audi_sans)
+
     engine.load(QML_DIR / "Main.qml")
+
     if not engine.rootObjects():
         return 1
 
+    # Play the initial state of the application at startup
     for event in filter(None, args.play.split(",")):
         ui.dispatch(PanelEvent(event.strip()).value)
+
     if args.screenshot:
         window: QQuickWindow = engine.rootObjects()[0]
 
@@ -80,6 +93,7 @@ def main() -> int:
         QTimer.singleShot(600, shoot)
 
     code = app.exec()
+
     # Tear QML down before `ui` goes, or bindings fire against a dead object.
     del engine
     return code
