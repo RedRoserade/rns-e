@@ -18,7 +18,7 @@ QtObject {
     readonly property var accents: ({
             "radio": "#ff6a13"  // confirmed, p. 56
             ,
-            "cd_tv_sd_media": "#ff6a13"  // confirmed, p. 33 (MP3)
+            "media": "#ff6a13"  // confirmed, p. 33 (MP3)
             ,
             "nav": "#27b4ec"  // confirmed, p. 27
             ,
@@ -59,19 +59,32 @@ QtObject {
     readonly property FontLoader _audiBold: FontLoader {
         source: theme._wantAudiSans ? "fonts/AudiSans-Bold.ttf" : ""
     }
-    readonly property bool usingAudiSans: _audiRoman.status === FontLoader.Ready
-                                          && _audiBold.status === FontLoader.Ready
+    readonly property bool usingAudiSans: _audiRoman.status === FontLoader.Ready && _audiBold.status === FontLoader.Ready
 
     // Barlow: four weights of one family "Barlow"; Qt picks the face from
     // font.weight (Font.Normal / Medium / DemiBold / Bold).
-    readonly property FontLoader _barlowRegular: FontLoader { source: "fonts/Barlow-Regular.ttf" }
-    readonly property FontLoader _barlowMedium: FontLoader { source: "fonts/Barlow-Medium.ttf" }
-    readonly property FontLoader _barlowSemiBold: FontLoader { source: "fonts/Barlow-SemiBold.ttf" }
-    readonly property FontLoader _barlowBold: FontLoader { source: "fonts/Barlow-Bold.ttf" }
+    readonly property FontLoader _barlowRegular: FontLoader {
+        source: "fonts/Barlow-Regular.ttf"
+    }
+    readonly property FontLoader _barlowMedium: FontLoader {
+        source: "fonts/Barlow-Medium.ttf"
+    }
+    readonly property FontLoader _barlowSemiBold: FontLoader {
+        source: "fonts/Barlow-SemiBold.ttf"
+    }
+    readonly property FontLoader _barlowBold: FontLoader {
+        source: "fonts/Barlow-Bold.ttf"
+    }
     // Barlow Semi Condensed, for numbers, whichever text font is in use.
-    readonly property FontLoader _barlowScRegular: FontLoader { source: "fonts/BarlowSemiCondensed-Regular.ttf" }
-    readonly property FontLoader _barlowScMedium: FontLoader { source: "fonts/BarlowSemiCondensed-Medium.ttf" }
-    readonly property FontLoader _barlowScSemiBold: FontLoader { source: "fonts/BarlowSemiCondensed-SemiBold.ttf" }
+    readonly property FontLoader _barlowScRegular: FontLoader {
+        source: "fonts/BarlowSemiCondensed-Regular.ttf"
+    }
+    readonly property FontLoader _barlowScMedium: FontLoader {
+        source: "fonts/BarlowSemiCondensed-Medium.ttf"
+    }
+    readonly property FontLoader _barlowScSemiBold: FontLoader {
+        source: "fonts/BarlowSemiCondensed-SemiBold.ttf"
+    }
 
     readonly property string fontFamily: usingAudiSans ? _audiRoman.name : _barlowRegular.name
     // Audi Sans' bold is its own family; Barlow's bold is a weight of "Barlow".

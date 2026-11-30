@@ -108,6 +108,12 @@ Item {
                 startAngle: (frame.arcAngleDegrees * -1) + 180
                 sweepAngle: frame.arcAngleDegrees * 2
             }
+
+            Behavior on strokeColor {
+                ColorAnimation {
+                    duration: Theme.animMs
+                }
+            }
         }
     }
 
@@ -236,6 +242,12 @@ Item {
                 font.family: Theme.fontFamilyBold
                 font.pixelSize: Theme.fontSizeTitle
                 font.bold: Theme.fontBold
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.animMs
+                    }
+                }
             }
 
             Text {

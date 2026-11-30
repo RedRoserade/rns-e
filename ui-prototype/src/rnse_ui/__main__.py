@@ -29,12 +29,22 @@ QML_DIR = Path(__file__).parent / "qml"
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="rnse-ui")
-    parser.add_argument("--fullscreen", action="store_true",
-                        help="fill the screen and hide the cursor (for the car)")
-    parser.add_argument("--play", metavar="EVENTS", default="",
-                        help="comma-separated panel events (PanelEvent values) to send at startup")
-    parser.add_argument("--screenshot", metavar="PNG",
-                        help="save the window to PNG after --play, then quit")
+    parser.add_argument(
+        "--fullscreen",
+        action="store_true",
+        help="fill the screen and hide the cursor (for the car)",
+    )
+    parser.add_argument(
+        "--play",
+        metavar="EVENTS",
+        default="",
+        help="comma-separated panel events (PanelEvent values) to send at startup",
+    )
+    parser.add_argument(
+        "--screenshot",
+        metavar="PNG",
+        help="save the window to PNG after --play, then quit",
+    )
     args, qt_args = parser.parse_known_args()
 
     app = QGuiApplication([sys.argv[0], *qt_args])

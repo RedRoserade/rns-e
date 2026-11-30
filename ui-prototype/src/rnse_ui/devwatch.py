@@ -67,7 +67,10 @@ def main() -> int:
             elif child.poll() == 0:
                 return 0  # window closed on purpose
             elif child.poll() is not None:
-                print(f"[watch] exited with {child.returncode}; waiting for a change", flush=True)
+                print(
+                    f"[watch] exited with {child.returncode}; waiting for a change",
+                    flush=True,
+                )
                 while snapshot() == seen:
                     time.sleep(POLL_S)
                 seen = snapshot()

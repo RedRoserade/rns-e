@@ -21,13 +21,15 @@ class Corner:
 
 
 NO_CORNER = None
-Corners = tuple[Corner | None, Corner | None, Corner | None, Corner | None]  # TL, TR, BL, BR
+Corners = tuple[
+    Corner | None, Corner | None, Corner | None, Corner | None
+]  # TL, TR, BL, BR
 
 
 @dataclass(frozen=True)
 class Screen:
     id: str
-    title: str          # title line, centred at the top
+    title: str  # title line, centred at the top
     subtitle: str = ""  # submenu line inside the panel, e.g. "Destination" (p. 28)
     corners: Corners = (None, None, None, None)
 
@@ -42,33 +44,50 @@ def _family(root: Screen, *children: tuple[str, str]) -> list[Screen]:
         Screen(id=sid, title=root.title, subtitle=subtitle, corners=root.corners)
         for sid, subtitle in children
     ]
-  
+
 
 # Radio, p. 56
 _RADIO = Screen(
-    "radio", "Radio FM",
-    corners=(Corner("Memory", "radio_memory"), Corner("Band", "radio_band"),
-             Corner("Tuning", "radio_tuning"), Corner("Sound", "radio_sound")),
+    "radio",
+    "Radio FM",
+    corners=(
+        Corner("Memory", "radio_memory"),
+        Corner("Band", "radio_band"),
+        Corner("Tuning", "radio_tuning"),
+        Corner("Sound", "radio_sound"),
+    ),
 )
 
 # MP3 / media, p. 33 fig. 29
 _MEDIA = Screen(
-    "media", "Media",
-    corners=(Corner("MP3 list", "media_list"), Corner("Source", "media_source"),
-             Corner("MP3 ctrl", "media_ctrl"), Corner("Sound", "media_sound")),
+    "media",
+    "Media",
+    corners=(
+        Corner("MP3 list", "media_list"),
+        Corner("Source", "media_source"),
+        Corner("MP3 ctrl", "media_ctrl"),
+        Corner("Sound", "media_sound"),
+    ),
 )
 
 # Navigation, p. 27 fig. 20
 _NAV = Screen(
-    "nav", "Navigation",
-    corners=(Corner("Memory", "nav_memory"), Corner("Route", "nav_route"),
-             Corner("Nav-Info", "nav_info"), Corner("Map", "nav_map")),
+    "nav",
+    "Navigation",
+    corners=(
+        Corner("Memory", "nav_memory"),
+        Corner("Route", "nav_route"),
+        Corner("Nav-Info", "nav_info"),
+        Corner("Map", "nav_map"),
+    ),
 )
 
 # Setup submenus are the same whichever function Setup was opened from (p. 169)
 _SETUP_CORNERS: Corners = (
-    NO_CORNER, Corner("Settings", "setup_settings"),
-    Corner("Display", "setup_display"), Corner("Sound", "setup_sound"),
+    NO_CORNER,
+    Corner("Settings", "setup_settings"),
+    Corner("Display", "setup_display"),
+    Corner("Sound", "setup_sound"),
 )
 
 
@@ -77,12 +96,27 @@ def _setup(function_id: str, name: str) -> Screen:
 
 
 _ALL: list[Screen] = [
-    *_family(_RADIO, ("radio_memory", "Memory"), ("radio_band", "Band"),
-             ("radio_tuning", "Tuning"), ("radio_sound", "Sound")),
-    *_family(_MEDIA, ("media_list", "MP3 list"), ("media_source", "Source"),
-             ("media_ctrl", "MP3 ctrl"), ("media_sound", "Sound")),
-    *_family(_NAV, ("nav_memory", "Memory"), ("nav_route", "Route"),
-             ("nav_info", "Nav-Info"), ("nav_map", "Map")),
+    *_family(
+        _RADIO,
+        ("radio_memory", "Memory"),
+        ("radio_band", "Band"),
+        ("radio_tuning", "Tuning"),
+        ("radio_sound", "Sound"),
+    ),
+    *_family(
+        _MEDIA,
+        ("media_list", "MP3 list"),
+        ("media_source", "Source"),
+        ("media_ctrl", "MP3 ctrl"),
+        ("media_sound", "Sound"),
+    ),
+    *_family(
+        _NAV,
+        ("nav_memory", "Memory"),
+        ("nav_route", "Route"),
+        ("nav_info", "Nav-Info"),
+        ("nav_map", "Map"),
+    ),
     Screen("name", "Directory"),
     Screen("tel", "Telephone"),
     Screen("info", "Information"),

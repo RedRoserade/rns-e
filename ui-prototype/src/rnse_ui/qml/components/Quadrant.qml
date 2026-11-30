@@ -55,7 +55,7 @@ Shape {
 
     readonly property color indicatorColor: state == Quadrant.State.Active ? Theme.accent : state == Quadrant.State.Inactive ? Theme.accentDim : Theme.disabled
 
-    readonly property color buttonColor: state == Quadrant.State.Active ? Theme.accentDim : Qt.darker(Theme.disabled, 3)
+    readonly property color buttonColor: state == Quadrant.State.Active ? Theme.accentDim : Qt.darker(Theme.disabled, 2)
 
     // Component.onCompleted: {
     //     console.log("quadrant cx=", half.cx, "cy=", half.cy);
@@ -77,10 +77,22 @@ Shape {
             GradientStop {
                 position: 0.75
                 color: buttonColor
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.animMs
+                    }
+                }
             }
             GradientStop {
                 position: 1.0
                 color: Qt.darker(buttonColor, 2)
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.animMs
+                    }
+                }
             }
         }
 
@@ -126,6 +138,13 @@ Shape {
 
             fillColor: "transparent"
             strokeColor: half.indicatorColor
+
+            Behavior on strokeColor {
+                ColorAnimation {
+                    duration: Theme.animMs
+                }
+            }
+
             strokeWidth: half.indicatorThickness
 
             startX: 0

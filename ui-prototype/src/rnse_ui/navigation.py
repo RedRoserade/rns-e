@@ -83,7 +83,6 @@ class Navigator:
             return
 
         self._active_corners[self._screen_id] = corner_idx
-              
 
     @property
     def active_corner(self) -> int | None:
@@ -97,7 +96,7 @@ class Navigator:
             # to the root of that function
             if event is self.function:
                 self._active_corners.pop(self._screen_id, None)
-            
+
             self.function = event
             self._screen_id = ROOTS[event]
 

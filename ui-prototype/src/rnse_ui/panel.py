@@ -15,7 +15,7 @@ from PySide6.QtCore import QEvent, QObject, Qt, Signal
 class PanelEvent(StrEnum):
     # Function buttons, along the bottom of the panel
     RADIO = "radio"
-    MEDIA = "cd_tv_sd_media"
+    MEDIA = "media"
     NAME = "name"
     TEL = "tel"
     NAV = "nav"
@@ -31,7 +31,7 @@ class PanelEvent(StrEnum):
 
     RETURN = "return"
     PREV = "back"  # |<< — keymap calls it "back"; not to be confused with RETURN
-    NEXT = "fwd"   # >>|
+    NEXT = "fwd"  # >>|
     EJECT = "eject"
     FLIP_SCREEN = "flip_screen"
 
@@ -47,14 +47,22 @@ class PanelEvent(StrEnum):
 
 
 FUNCTION_BUTTONS = (
-    PanelEvent.RADIO, PanelEvent.MEDIA, PanelEvent.NAME, PanelEvent.TEL,
-    PanelEvent.NAV, PanelEvent.INFO, PanelEvent.CAR, PanelEvent.SETUP,
+    PanelEvent.RADIO,
+    PanelEvent.MEDIA,
+    PanelEvent.NAME,
+    PanelEvent.TEL,
+    PanelEvent.NAV,
+    PanelEvent.INFO,
+    PanelEvent.CAR,
+    PanelEvent.SETUP,
 )
 
 # Corner buttons in the order the UI indexes corners: TL, TR, BL, BR.
 CORNER_BUTTONS = (
-    PanelEvent.TOP_LEFT, PanelEvent.TOP_RIGHT,
-    PanelEvent.BOTTOM_LEFT, PanelEvent.BOTTOM_RIGHT,
+    PanelEvent.TOP_LEFT,
+    PanelEvent.TOP_RIGHT,
+    PanelEvent.BOTTOM_LEFT,
+    PanelEvent.BOTTOM_RIGHT,
 )
 
 # Desktop stand-in for the panel. Keep README.md's key table in sync.
@@ -89,8 +97,10 @@ KEYBOARD_MAP: dict[Qt.Key, PanelEvent] = {
 # Events that may auto-repeat when a key is held. Buttons on the real panel
 # report press/release, not repeats, so only the encoders get them.
 _REPEATABLE = {
-    PanelEvent.KNOB_CW, PanelEvent.KNOB_CCW,
-    PanelEvent.VOLUME_UP, PanelEvent.VOLUME_DOWN,
+    PanelEvent.KNOB_CW,
+    PanelEvent.KNOB_CCW,
+    PanelEvent.VOLUME_UP,
+    PanelEvent.VOLUME_DOWN,
 }
 
 
@@ -118,6 +128,8 @@ class KeyboardPanel(QObject):
                 return False
             dy = ev.angleDelta().y()
             if dy:
-                self.event.emit((PanelEvent.KNOB_CCW if dy > 0 else PanelEvent.KNOB_CW).value)
+                self.event.emit(
+                    (PanelEvent.KNOB_CCW if dy > 0 else PanelEvent.KNOB_CW).value
+                )
             return True
         return False
