@@ -171,19 +171,22 @@ QtObject {
                 "quadrantChipBackground": bg,
                 "quadrantChipBorder": bg,
                 "quadrantChipLabel": bg,
-                "quadrantArcStroke": disabled
+                "quadrantArcStroke": disabled,
+                "quadrantChipColor": disabled,
             },
             "rest": {
                 "quadrantChipBackground": quadrantChipBackground,
                 "quadrantChipBorder": quadrantChipBorder,
                 "quadrantChipLabel": quadrantChipLabel,
-                "quadrantArcStroke": arcRest
+                "quadrantArcStroke": arcRest,
+                "quadrantChipColor": accent,
             },
             "active": {
                 "quadrantChipBackground": accent,
                 "quadrantChipBorder": accent,
                 "quadrantChipLabel": textOnAccent,
-                "quadrantArcStroke": accent
+                "quadrantArcStroke": accent,
+                "quadrantChipColor": textOnAccent,
             }
         })
 }

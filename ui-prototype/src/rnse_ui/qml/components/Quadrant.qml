@@ -55,6 +55,22 @@ Item {
     readonly property bool flipX: corner == Quadrant.Corner.TopLeft || corner == Quadrant.Corner.BottomLeft
     readonly property bool flipY: corner == Quadrant.Corner.BottomRight || corner == Quadrant.Corner.BottomLeft
 
+    readonly property int chipGlyphAngle: {
+        switch (half.corner) {
+            case Quadrant.Corner.TopLeft:
+                return -90;
+            case Quadrant.Corner.TopRight:
+                return 0;
+            case Quadrant.Corner.BottomRight:
+                return 90;
+            case Quadrant.Corner.BottomLeft:
+                return 180;
+        }
+
+        console.log("[Quadrant] Invalid corner", half.corner);
+        return 0;
+    }
+
     readonly property real cx: Math.cos(arcAngle) * radius * -1
     readonly property real cy: half.height
 
@@ -117,8 +133,8 @@ Item {
         ]
     }
 
-    Label {
-        id: label
+    Rectangle {
+        id: chip
 
         // Hide the chip if there is no associated corner function
         visible: !!Ui.corners[half.corner]
@@ -136,24 +152,54 @@ Item {
         anchors.left: half.flipX ? half.left : undefined
         anchors.leftMargin: half.flipX ? Theme.quadrantChipHorizontalInset : undefined
 
-        leftPadding: Theme.quadrantChipHorizontalPadding
-        rightPadding: Theme.quadrantChipHorizontalPadding
+        implicitWidth: chipContents.implicitWidth
+            implicitHeight: chipContents.implicitHeight
 
-        height: Theme.quadrantChipHeight
-        verticalAlignment: Text.AlignVCenter
+        radius: 12
+        border.width: 1
 
-        text: Ui.corners[half.corner]
-        color: half.stateTheme.quadrantChipLabel
+        color: half.stateTheme.quadrantChipBackground
+        border.color: half.stateTheme.quadrantChipBorder
 
-        font.pixelSize: Theme.quadrantLabelFontSize
+        Row {
+            id: chipContents
 
-        background: Rectangle {
+            anchors.verticalCenter: chip.verticalCenter
 
-            radius: 12
-            border.width: 1
+            spacing: 4
 
-            color: half.stateTheme.quadrantChipBackground
-            border.color: half.stateTheme.quadrantChipBorder
+            leftPadding: Theme.quadrantChipHorizontalPadding
+            rightPadding: Theme.quadrantChipHorizontalPadding
+
+            topPadding: Theme.quadrantChipHorizontalPadding / 2
+            bottomPadding: Theme.quadrantChipHorizontalPadding / 2
+
+            anchors.fill: parent
+
+            // Show the glyph after the text in the right corners.
+            layoutDirection: half.flipX ? Qt.LeftToRight : Qt.RightToLeft
+
+            QuadrantGlyph {
+                width: 12
+                height: 12
+                fillColor: half.stateTheme.quadrantChipColor
+                rotation: half.chipGlyphAngle
+
+                anchors.verticalCenter: chipContents.verticalCenter
+            }
+
+            Text {
+                id: chipLabel
+
+                text: Ui.corners[half.corner]
+                color: half.stateTheme.quadrantChipLabel
+
+                font.pixelSize: Theme.quadrantLabelFontSize
+
+                anchors.verticalCenter: chipContents.verticalCenter
+            }
         }
+
+
     }
 }
