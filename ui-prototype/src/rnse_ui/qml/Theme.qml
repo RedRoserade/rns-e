@@ -168,25 +168,37 @@ QtObject {
 
     readonly property var quadrantStates: ({
             "disabled": {
-                "quadrantChipBackground": bg,
-                "quadrantChipBorder": bg,
-                "quadrantChipLabel": bg,
                 "quadrantArcStroke": disabled,
                 "quadrantChipColor": disabled,
             },
             "rest": {
-                "quadrantChipBackground": quadrantChipBackground,
-                "quadrantChipBorder": quadrantChipBorder,
-                "quadrantChipLabel": quadrantChipLabel,
                 "quadrantArcStroke": arcRest,
                 "quadrantChipColor": accent,
             },
             "active": {
-                "quadrantChipBackground": accent,
-                "quadrantChipBorder": accent,
-                "quadrantChipLabel": textOnAccent,
                 "quadrantArcStroke": accent,
                 "quadrantChipColor": textOnAccent,
             }
         })
+
+    readonly property var chipStates: ({
+        "disabled": {
+            "backgroundColor": bg,
+            "borderColor": bg,
+            "labelColor": disabled,
+            "glyphColor": disabled,
+        },
+        "rest": {
+            "backgroundColor": quadrantChipBackground,
+            "borderColor": quadrantChipBorder,
+            "labelColor": quadrantChipLabel,
+            "glyphColor": accent,
+        },
+        "active": {
+            "backgroundColor": accent,
+            "borderColor": accent,
+            "labelColor": textOnAccent,
+            "glyphColor": textOnAccent,
+        }
+    })
 }

@@ -50,8 +50,6 @@ Item {
     readonly property real midX: frame.width / 2
     readonly property real midY: frame.height / 2
 
-    readonly property real quadrantHeight: frame.height / 2
-
     // Children of a Frame land in the panel area.
     default property alias content: contentArea.data
 
@@ -60,61 +58,7 @@ Item {
         color: Theme.background
     }
 
-    Quadrant {
-        id: topRight
-
-        anchors.top: frame.top
-        anchors.right: frame.right
-
-        corner: Quadrant.Corner.TopRight
-        radius: frame.arcRadius + 5
-        thickness: Theme.panelHorizontalPaddingPx - 5
-        indicatorThickness: 5
-
-        height: frame.quadrantHeight
-    }
-
-    Quadrant {
-        id: bottomRight
-
-        anchors.bottom: frame.bottom
-        anchors.right: frame.right
-
-        radius: frame.arcRadius + 5
-        thickness: Theme.panelHorizontalPaddingPx - 5
-        indicatorThickness: 5
-        corner: Quadrant.Corner.BottomRight
-
-        height: frame.quadrantHeight
-    }
-
-    Quadrant {
-        id: bottomLeft
-
-        anchors.bottom: frame.bottom
-        anchors.left: frame.left
-
-        radius: frame.arcRadius + 5
-        thickness: Theme.panelHorizontalPaddingPx - 5
-        indicatorThickness: 5
-        corner: Quadrant.Corner.BottomLeft
-
-        height: frame.quadrantHeight
-    }
-
-    Quadrant {
-        id: topLeft
-
-        anchors.top: frame.top
-        anchors.left: frame.left
-
-        corner: Quadrant.Corner.TopLeft
-        radius: frame.arcRadius + 5
-        thickness: Theme.panelHorizontalPaddingPx - 5
-        indicatorThickness: 5
-
-        height: frame.quadrantHeight
-    }
+    QuadrantArcs {}
 
     Item {
         id: contentArea
@@ -125,4 +69,6 @@ Item {
         width: frame.width - 2 * x
         height: frame.panelBottom - frame.panelTop - 2
     }
+
+    QuadrantChips {}
 }
