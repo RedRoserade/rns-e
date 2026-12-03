@@ -21,6 +21,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow
 
+from .app_config import AppConfig
 from .fonts import audi_sans_available
 from .panel import KeyboardPanel, PanelEvent
 from .ui_state import UiState
@@ -57,19 +58,21 @@ def main() -> int:
     app = QGuiApplication([sys.argv[0], *qt_args])
     app.setApplicationName("rnse-ui")
 
-    ui = UiState()
+    engine = QQmlApplicationEngine()
+
+    # The engine creates and owns the QML singletons.
+    ui: UiState = engine.singletonInstance("Rnse", "Ui")
+    config: AppConfig = engine.singletonInstance("Rnse", "AppConfig")
+    config.use_fullscreen = args.fullscreen
+
     panel = KeyboardPanel()
     panel.event.connect(ui.dispatch)
     app.installEventFilter(panel)
 
-    engine = QQmlApplicationEngine()
-    engine.rootContext().setContextProperty("ui", ui)
-    engine.rootContext().setContextProperty("fullscreen", args.fullscreen)
-
     # Check if Audi Sans is available, and use it if it is.
     use_audi_sans = audi_sans_available(QML_DIR / "fonts")
     logger.debug("use_audi_sans=%s", use_audi_sans)
-    engine.rootContext().setContextProperty("audiSans", use_audi_sans)
+    config.use_audi_sans = use_audi_sans
 
     engine.load(QML_DIR / "Main.qml")
 
@@ -94,7 +97,7 @@ def main() -> int:
 
     code = app.exec()
 
-    # Tear QML down before `ui` goes, or bindings fire against a dead object.
+    # Tear QML down while the application is still alive.
     del engine
     return code
 

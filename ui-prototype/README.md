@@ -55,7 +55,7 @@ Defined in `src/rnse_ui/panel.py` (`KEYBOARD_MAP`).
 | `src/rnse_ui/panel.py` | Panel events (named after `../docs/keymap.json`) and the keyboard stand-in |
 | `src/rnse_ui/screens.py` | Every screen: title, subtitle, corner labels and targets |
 | `src/rnse_ui/navigation.py` | Navigation rules — function / history / home / return / setup |
-| `src/rnse_ui/ui_state.py` | What QML sees as `ui` |
+| `src/rnse_ui/ui_state.py` | What QML sees as `Ui` (`import Rnse`); run `make` after changing it, so `qmlls` sees it |
 | `src/rnse_ui/qml/Frame.qml` | The shared chrome: title, corners, panel, arcs |
 | `src/rnse_ui/qml/Theme.qml` | Colours, fonts, sizes |
 | `src/rnse_ui/qml/screens/` | One QML file per screen id; `Placeholder.qml` otherwise |

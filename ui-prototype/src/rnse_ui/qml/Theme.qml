@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Rnse
 
 // Colours, fonts and sizes in one place. Registered as a singleton by the
 // qmldir next to this file, so any QML in this directory can say Theme.accent.
@@ -77,13 +78,13 @@ QtObject {
         })
 
     // Active function colours
-    readonly property color accent: functionAccents[ui.function].base || "#27b4ec"
-    readonly property color accentTextOnBackground: functionAccents[ui.function].textOnBackground
-    readonly property color accentFill: functionAccents[ui.function].fill
-    readonly property color textOnAccent: functionAccents[ui.function].textOnAccent
-    readonly property color arcRest: functionAccents[ui.function].arcRest
+    readonly property color accent: functionAccents[Ui.function].base || "#27b4ec"
+    readonly property color accentTextOnBackground: functionAccents[Ui.function].textOnBackground
+    readonly property color accentFill: functionAccents[Ui.function].fill
+    readonly property color textOnAccent: functionAccents[Ui.function].textOnAccent
+    readonly property color arcRest: functionAccents[Ui.function].arcRest
 
-    readonly property color listItemHighlight: Qt.rgba(accent.r, accent.g, accent.b, functionAccents[ui.function])
+    readonly property color listItemHighlight: Qt.rgba(accent.r, accent.g, accent.b, functionAccents[Ui.function])
 
     readonly property color background: "#000000"
 
@@ -93,11 +94,11 @@ QtObject {
 
     // Fonts (PLAN.md decision 9). Barlow (SIL OFL, fonts/OFL-Barlow.txt) is
     // bundled and is the default. Audi Sans is proprietary and never shipped:
-    // if the user has put its files in fonts/, Python sets the `audiSans`
-    // context property (see fonts.py) and we prefer it. An empty FontLoader
+    // if the user has put its files in fonts/, Python sets AppConfig.audiSans
+    // (see fonts.py) and we prefer it. An empty FontLoader
     // source loads nothing and logs nothing, so machines without Audi Sans
     // start quietly.
-    readonly property bool _wantAudiSans: typeof audiSans !== "undefined" && audiSans
+    readonly property bool _wantAudiSans: AppConfig.audiSans
 
     // Audi Sans: each face carries its own family name, so regular and bold
     // are separate families.

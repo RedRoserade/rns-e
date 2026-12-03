@@ -1,7 +1,7 @@
 """
 The bridge between the Python side and QML.
 
-QML only ever sees this object (as the `ui` context property). It routes
+QML sees this object as the `Ui` singleton (`import Rnse`). It routes
 panel events: navigation ones to the Navigator, the knob straight through to
 whichever screen is showing (screens own their own cursor), and exposes the
 result as read-only properties QML can bind to.
@@ -10,9 +10,13 @@ result as read-only properties QML can bind to.
 from pathlib import Path
 
 from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
+from PySide6.QtQml import QmlNamedElement, QmlSingleton
 
 from .navigation import Navigator
 from .panel import PanelEvent
+
+QML_IMPORT_NAME = "Rnse"
+QML_IMPORT_MAJOR_VERSION = 1
 
 SCREENS_DIR = Path(__file__).parent / "qml" / "screens"
 
@@ -20,6 +24,8 @@ SCREENS_DIR = Path(__file__).parent / "qml" / "screens"
 _KNOB = {PanelEvent.KNOB_CW: 1, PanelEvent.KNOB_CCW: -1}
 
 
+@QmlNamedElement("Ui")
+@QmlSingleton
 class UiState(QObject):
     changed = Signal()
 

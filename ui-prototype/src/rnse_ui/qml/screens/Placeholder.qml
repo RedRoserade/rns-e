@@ -1,4 +1,5 @@
 import QtQuick
+import Rnse
 import ".."
 
 // Stands in for any screen without its own qml/screens/<id>.qml.
@@ -8,7 +9,7 @@ Item {
     property int knob: 0
 
     Connections {
-        target: ui
+        target: Ui
         function onKnobRotated(delta) {
             root.knob += delta;
         }
@@ -23,14 +24,14 @@ Item {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: ui.screenId
+            text: Ui.screenId
             color: Theme.text1
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSizeBody
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: "no qml/screens/" + ui.screenId + ".qml yet"
+            text: "no qml/screens/" + Ui.screenId + ".qml yet"
             color: Theme.textDim
             font.family: Theme.fontFamily
             font.pixelSize: 16

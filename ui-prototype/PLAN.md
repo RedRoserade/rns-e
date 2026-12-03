@@ -156,6 +156,11 @@ Newest last. Don't delete — strike through and add a new entry if reversed.
    The same goes for Audi's manuals and images taken from them: keep your own
    `docs/rns-e.pdf`, never commit it (`.gitignore` covers `docs/*.pdf`).
 
+10. **2026-12-03 — QML reaches Python through singletons** (`import Rnse`:
+    `Ui`, `AppConfig`), not context properties, so `qmlls`/`qmllint` can see
+    them. `make` generates the type info into `build/qmltypes`. Zed runs the
+    venv's `pyside6-qmlls` (`.zed/settings.json`).
+
 Pending (André, while doing `navigation.py`):
 - RETURN at a function's top level: go to Home (proposed), or do nothing?
   Hold RETURN = Home from anywhere?
@@ -193,3 +198,6 @@ One line per session: date — what happened — where it stopped.
   removed from the repo *and its history* (force-pushed). Open: bar height
   40 → 48 in `Theme.qml`; Theme sizes don't follow DESIGN_LANGUAGE.md yet.
   Stopped at: unchanged (André on `navigation.py`).
+- 2026-12-03 — Fixed QML tooling: venv `qmlls`, context properties → `Ui` /
+  `AppConfig` singletons, `Makefile` for type info. Stopped at: unchanged
+  (André on `navigation.py`).

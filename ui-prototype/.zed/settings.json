@@ -1,0 +1,10 @@
+{
+  "lsp": {
+    "qmljs": {
+      "binary": {
+        "path": ".venv/bin/pyside6-qmlls",
+        "arguments": ["-I", "build/qmltypes"]
+      }
+    }
+  }
+}

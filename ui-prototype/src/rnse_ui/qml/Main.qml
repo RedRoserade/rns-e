@@ -1,11 +1,12 @@
 import QtQuick
 import QtQuick.Window
+import Rnse
 
 Window {
     width: 800
     height: 480
     visible: true
-    visibility: fullscreen ? Window.FullScreen : Window.Windowed
+    visibility: AppConfig.fullscreen ? Window.FullScreen : Window.Windowed
     title: "RNS-E"
     color: Theme.background
 
@@ -13,14 +14,14 @@ Window {
         // On a bigger fullscreen display, keep 800x480 and centre it.
         anchors.centerIn: parent
 
-        title: ui.title
-        subtitle: ui.subtitle
-        corners: ui.corners
-        activeCorner: ui.activeCorner
+        title: Ui.title
+        subtitle: Ui.subtitle
+        corners: Ui.corners
+        activeCorner: Ui.activeCorner
 
         Loader {
             anchors.fill: parent
-            source: ui.screenSource
+            source: Ui.screenSource
         }
     }
 
@@ -28,6 +29,6 @@ Window {
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.NoButton
-        cursorShape: fullscreen ? Qt.BlankCursor : Qt.ArrowCursor
+        cursorShape: AppConfig.fullscreen ? Qt.BlankCursor : Qt.ArrowCursor
     }
 }

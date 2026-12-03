@@ -1,7 +1,10 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Effects
 import QtQuick.Controls
+import Rnse
 
 import "../"
 
@@ -26,20 +29,19 @@ Item {
     required property real indicatorThickness
     required property int corner
 
-    function quadrantState(corner) {
-        if (!ui.corners[corner]) {
+    readonly property string quadrantState: {
+        if (!Ui.corners[half.corner]) {
             return "disabled";
         }
 
-        if (corner === ui.activeCorner) {
+        if (corner === Ui.activeCorner) {
             return "active";
         }
 
         return "rest";
     }
 
-    readonly property string state: quadrantState(half.corner)
-    readonly property var stateTheme: Theme.quadrantStates[state]
+    readonly property var stateTheme: Theme.quadrantStates[quadrantState]
 
     readonly property int quadrantVerticalSpacing: Theme.quadrantChipVerticalInset
 
@@ -92,7 +94,7 @@ Item {
 
         layer.enabled: true
         layer.effect: MultiEffect {
-            shadowEnabled: half.state == "active"
+            shadowEnabled: half.quadrantState == "active"
             shadowColor: half.stateTheme.quadrantArcStroke
             shadowBlur: 1.0
 
@@ -119,7 +121,7 @@ Item {
         id: label
 
         // Hide the chip if there is no associated corner function
-        visible: !!ui.corners[half.corner]
+        visible: !!Ui.corners[half.corner]
 
         // Properly anchor the label to the associated corner
         anchors.top: half.flipY ? undefined : half.top
@@ -140,7 +142,7 @@ Item {
         height: Theme.quadrantChipHeight
         verticalAlignment: Text.AlignVCenter
 
-        text: ui.corners[half.corner]
+        text: Ui.corners[half.corner]
         color: half.stateTheme.quadrantChipLabel
 
         font.pixelSize: Theme.quadrantLabelFontSize

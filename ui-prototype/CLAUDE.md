@@ -21,6 +21,7 @@ Update its Status, checkboxes, Decisions and Session log before a session ends.
 ```sh
 uv run rnse-ui                         # window; keyboard = panel (see README)
 uv run pytest -q
+make                                   # QML type info for qmlls/qmllint
 
 # Render without a display — use this to check visual changes yourself:
 QT_QPA_PLATFORM=offscreen timeout 30 .venv/bin/rnse-ui \
@@ -39,7 +40,8 @@ src/rnse_ui/
   panel.py        PanelEvent vocabulary + desktop keyboard harness
   screens.py      screen registry (titles, corners) — pure data
   navigation.py   navigation rules — pure Python (André's)
-  ui_state.py     QObject bridge exposed to QML as `ui`
+  ui_state.py     QObject bridge, the `Ui` QML singleton (`import Rnse`)
+  app_config.py   start-up settings, the `AppConfig` QML singleton
   qml/
     Main.qml      window; Frame + Loader for the current screen
     Frame.qml     shared chrome: title, corners, panel, arcs
@@ -59,5 +61,5 @@ docs/
 - A delegate with a `required property` gets no implicit `index`/model roles.
 - Import `PySide6.QtQuick` before calling `grabWindow()` on the root object,
   or it arrives typed as a plain `QWindow`.
-- Delete the `QQmlApplicationEngine` before context-property objects die, or
-  shutdown spews "Cannot read property … of null".
+- Delete the `QQmlApplicationEngine` before the application object dies, or
+  shutdown may spew "Cannot read property … of null".
