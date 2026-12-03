@@ -9,36 +9,84 @@ import QtQuick
 QtObject {
     id: theme
 
+    // Colors
+    readonly property color bg: "#000000"
+    readonly property color surface1: "#0e0e0e"
+    readonly property color surface2: "#141414"
+    readonly property color surface3: "#1a1a1a"
+    readonly property color border1: "#1f1f1f"
+    readonly property color border2: "#262626"
+    readonly property color border3: "#2e2e2e"
+    readonly property color border4: "#333333"
+    readonly property color text1: "#ffffff"
+    readonly property color text2: "#d4d4d4"
+    readonly property color text3: "#a8a8a8"
+    readonly property color text4: "#8a8a8a"
+    readonly property color disabled: Qt.rgba(text1.r, text1.g, text1.b, 0.5)
+
     readonly property int barHeight: 48
 
     readonly property int panelVerticalPaddingPx: 40
     readonly property int panelHorizontalPaddingPx: 20
 
-    // Per-function accent. Setup has none: it takes its function's (p. 169).
-    readonly property var accents: ({
-            "radio": "#ff6a13"  // confirmed, p. 56
-            ,
-            "media": "#ff6a13"  // confirmed, p. 33 (MP3)
-            ,
-            "nav": "#27b4ec"  // confirmed, p. 27
-            ,
-            "info": "#27b4ec"  // assumed: shares the NAV/INFO chapter colour
-            ,
-            "name": "#66ff01"  // fig. 103
-            ,
-            "tel": "#66ff01"  // assumed
-            ,
-            "car": "#fc0417"   // assumed: CAR/SETUP chapter colour
+    readonly property var _orangeAccent: ({
+            "base": "#ff6a13",
+            "textOnBackground": "#ff8a45",
+            "fill": "#2a1406",
+            "arcRest": "#3a1a08",
+            "textOnAccent": "#1a0800",
+            "rowHighlightAlpha": 14
         })
 
-    readonly property color accent: accents[ui.function] || "#27b4ec"
-    // Darker shade of the accent for fills, arcs at rest and gradients.
-    readonly property color accentDim: Qt.darker(accent, 2)
-    readonly property color disabled: "#7f7f7f"
+    readonly property var _blueAccent: ({
+            "base": "#27b4ec",
+            "textOnBackground": "#8fd6f3",
+            "fill": "#0f2a36",
+            "arcRest": "#0d3a4c",
+            "textOnAccent": "#00151f",
+            "rowHighlightAlpha": 14
+        })
+
+    readonly property var _greenAccent: ({
+            "base": "#66ff01",
+            "textOnBackground": "#b8ff8f",
+            "fill": "#132a05",
+            "arcRest": "#1d4200",
+            "textOnAccent": "#0b1a00",
+            "rowHighlightAlpha": 12
+        })
+
+    readonly property var _redAccent: ({
+            "base": "#fc0417",
+            // TODO
+            "textOnBackground": "#ff8a45",
+            "fill": "#2a1406",
+            "arcRest": "#3a1a08",
+            "textOnAccent": "#1a0800",
+            "rowHighlightAlpha": 14
+        })
+
+    readonly property var functionAccents: ({
+            "radio": _orangeAccent,
+            "media": _orangeAccent,
+            "nav": _blueAccent,
+            "info": _blueAccent,
+            "name": _greenAccent,
+            "tel": _greenAccent,
+            "car": _redAccent
+        })
+
+    // Active function colours
+    readonly property color accent: functionAccents[ui.function].base || "#27b4ec"
+    readonly property color accentTextOnBackground: functionAccents[ui.function].textOnBackground
+    readonly property color accentFill: functionAccents[ui.function].fill
+    readonly property color textOnAccent: functionAccents[ui.function].textOnAccent
+    readonly property color arcRest: functionAccents[ui.function].arcRest
+
+    readonly property color listItemHighlight: Qt.rgba(accent.r, accent.g, accent.b, functionAccents[ui.function])
 
     readonly property color background: "#000000"
 
-    readonly property color text: "#ffffff"
     readonly property color textDim: "#8a8a8a"
 
     readonly property color tabIdle: "#4a4a4a"
@@ -107,12 +155,34 @@ QtObject {
     // Quadrants
     readonly property int quadrantLabelFontSize: 18
 
-    readonly property color quadrantChipBackground: "#141414"
-    readonly property color quadrantChipBorder: "#262626"
-    readonly property color quadrantChipLabel: "#d4d4d4"
+    readonly property color quadrantChipBackground: surface2
+    readonly property color quadrantChipBorder: border2
+    readonly property color quadrantChipLabel: text2
 
     readonly property int quadrantChipHeight: 40
     readonly property int quadrantChipVerticalInset: 6
     readonly property int quadrantChipHorizontalInset: 10
     readonly property int quadrantChipHorizontalPadding: 14
+    readonly property int quadrantChipGlyphSize: 12
+
+    readonly property var quadrantStates: ({
+            "disabled": {
+                "quadrantChipBackground": bg,
+                "quadrantChipBorder": bg,
+                "quadrantChipLabel": bg,
+                "quadrantArcStroke": disabled
+            },
+            "rest": {
+                "quadrantChipBackground": quadrantChipBackground,
+                "quadrantChipBorder": quadrantChipBorder,
+                "quadrantChipLabel": quadrantChipLabel,
+                "quadrantArcStroke": arcRest
+            },
+            "active": {
+                "quadrantChipBackground": accent,
+                "quadrantChipBorder": accent,
+                "quadrantChipLabel": textOnAccent,
+                "quadrantArcStroke": accent
+            }
+        })
 }

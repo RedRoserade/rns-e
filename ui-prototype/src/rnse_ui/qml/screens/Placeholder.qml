@@ -9,8 +9,12 @@ Item {
 
     Connections {
         target: ui
-        function onKnobRotated(delta) { root.knob += delta }
-        function onKnobPressed() { root.knob = 0 }
+        function onKnobRotated(delta) {
+            root.knob += delta;
+        }
+        function onKnobPressed() {
+            root.knob = 0;
+        }
     }
 
     Column {
@@ -20,7 +24,7 @@ Item {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: ui.screenId
-            color: Theme.text
+            color: Theme.text1
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSizeBody
         }

@@ -28,34 +28,33 @@ Item {
 
     function quadrantState(corner) {
         if (!ui.corners[corner]) {
-            return Quadrant.State.Disabled;
+            return "disabled";
         }
 
         if (corner === ui.activeCorner) {
-            return Quadrant.State.Active;
+            return "active";
         }
 
-        return Quadrant.State.Inactive;
+        return "rest";
     }
 
-    readonly property int state: quadrantState(half.corner)
+    readonly property string state: quadrantState(half.corner)
+    readonly property var stateTheme: Theme.quadrantStates[state]
 
     readonly property int quadrantVerticalSpacing: Theme.quadrantChipVerticalInset
 
     readonly property int quadrantHeight: half.height - (half.quadrantVerticalSpacing * 2) - (Theme.quadrantChipHeight + Theme.quadrantChipVerticalInset)
 
-    readonly property real angle: Math.asin(half.quadrantHeight / radius)
-    readonly property real angleDegrees: (angle * 180) / Math.PI
+    readonly property real arcAngle: Math.asin(half.quadrantHeight / radius)
+    readonly property real arcAngleDegrees: (arcAngle * 180) / Math.PI
 
-    width: radius - (radius * Math.cos(angle)) + thickness
+    width: radius - (radius * Math.cos(arcAngle)) + thickness
 
     readonly property bool flipX: corner == Quadrant.Corner.TopLeft || corner == Quadrant.Corner.BottomLeft
     readonly property bool flipY: corner == Quadrant.Corner.BottomRight || corner == Quadrant.Corner.BottomLeft
 
-    readonly property real cx: Math.cos(angle) * radius * -1
+    readonly property real cx: Math.cos(arcAngle) * radius * -1
     readonly property real cy: half.height
-
-    readonly property color indicatorColor: state == Quadrant.State.Active ? Theme.accent : state == Quadrant.State.Inactive ? Theme.accentDim : Theme.disabled
 
     Shape {
         id: indicator
@@ -65,7 +64,7 @@ Item {
         ShapePath {
 
             fillColor: "transparent"
-            strokeColor: half.indicatorColor
+            strokeColor: half.stateTheme.quadrantArcStroke
 
             Behavior on strokeColor {
                 ColorAnimation {
@@ -86,15 +85,15 @@ Item {
                 radiusX: half.radius + half.indicatorThickness / 2
                 radiusY: half.radius + half.indicatorThickness / 2
 
-                startAngle: half.angleDegrees * -1
-                sweepAngle: half.angleDegrees
+                startAngle: half.arcAngleDegrees * -1
+                sweepAngle: half.arcAngleDegrees
             }
         }
 
         layer.enabled: true
         layer.effect: MultiEffect {
-            shadowEnabled: half.state == Quadrant.State.Active
-            shadowColor: Theme.accent
+            shadowEnabled: half.state == "active"
+            shadowColor: half.stateTheme.quadrantArcStroke
             shadowBlur: 1.0
 
             shadowHorizontalOffset: 0
@@ -122,7 +121,7 @@ Item {
         // Hide the chip if there is no associated corner function
         visible: !!ui.corners[half.corner]
 
-        // Properly anchor the label to the associated
+        // Properly anchor the label to the associated corner
         anchors.top: half.flipY ? undefined : half.top
         anchors.topMargin: half.flipY ? undefined : Theme.quadrantChipVerticalInset
 
@@ -142,7 +141,7 @@ Item {
         verticalAlignment: Text.AlignVCenter
 
         text: ui.corners[half.corner]
-        color: half.state == Quadrant.State.Active ? "black" : Theme.quadrantChipLabel
+        color: half.stateTheme.quadrantChipLabel
 
         font.pixelSize: Theme.quadrantLabelFontSize
 
@@ -151,8 +150,8 @@ Item {
             radius: 12
             border.width: 1
 
-            color: half.state == Quadrant.State.Active ? Theme.accent : Theme.quadrantChipBackground
-            border.color: half.state == Quadrant.State.Active ? Theme.accent : Theme.quadrantChipBorder
+            color: half.stateTheme.quadrantChipBackground
+            border.color: half.stateTheme.quadrantChipBorder
         }
     }
 }
