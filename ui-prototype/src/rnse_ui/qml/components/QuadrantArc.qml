@@ -40,12 +40,8 @@ Item {
     readonly property bool isOnRight: arc.corner === Geometry.Corner.BottomRight || arc.corner === Geometry.Corner.TopRight
     readonly property bool isOnTop: arc.corner === Geometry.Corner.TopLeft || arc.corner === Geometry.Corner.TopRight
 
-
     readonly property real sweepAngle: Geometry.toDegrees(
-        Math.asin(
-            (Geometry.quadrantHeight - Geometry.chipHeight - (Geometry.quadrantVerticalSpacing * 2) - Theme.quadrantChipVerticalInset)
-            / Geometry.quadrantArcRadius
-        )
+        Math.asin(Geometry.quadrantSafeHeight / Geometry.quadrantArcRadius)
     )
 
     readonly property real startAngle: {
@@ -123,17 +119,5 @@ Item {
 
             blurMax: 8
         }
-
-        // transform: [
-        //     Scale {
-        //         xScale: arc.flipX ? -1 : 1
-        //         origin.x: arc.width / 2
-        //         yScale: arc.flipY ? -1 : 1
-        //         origin.y: arc.height / 2
-        //     },
-        //     Translate {
-        //         y: arc.quadrantVerticalSpacing * (arc.flipY ? 1 : -1)
-        //     }
-        // ]
     }
 }

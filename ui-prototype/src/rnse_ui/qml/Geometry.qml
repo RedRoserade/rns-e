@@ -18,12 +18,12 @@ QtObject {
         quadrantWidth
        // Divide thickness by 2 because stroke is in the middle
        - (Theme.quadrantArcThickness / 2)
-       // Divide inset by 2 so it's closer to the edge
-       - (Theme.quadrantChipHorizontalInset / 2)
+       - Theme.quadrantChipHorizontalInset
     )
 
     readonly property real quadrantArcAngle: Math.asin(panelHeight / 2 / quadrantArcRadius)
     readonly property real quadrantVerticalSpacing: Theme.quadrantChipVerticalInset
+    readonly property real quadrantSafeHeight: quadrantHeight - chipHeight - (quadrantVerticalSpacing * 2) - Theme.quadrantChipVerticalInset
 
     readonly property int chipHeight: 40
 
@@ -36,5 +36,31 @@ QtObject {
 
     function toDegrees(rad) {
         return (rad * 180) / Math.PI
+    }
+
+    /**
+     * Gives the X coordinate of the right arc, given the Y coordinate.
+     */
+    function quadrantRightArcXAt(y) {
+        let angle = Math.asin((cy - y) / quadrantArcRadius)
+
+        let result = cx + Math.cos(angle) * quadrantArcRadius
+
+        console.log("[quadrantRightArcXAt]", JSON.stringify({y, angle, result}))
+
+        return result
+    }
+
+    /**
+     * Gives the X coordinate of the left arc, given the Y coordinate.
+     */
+    function quadrantLeftArcXAt(y) {
+        let angle = Math.asin((cy - y) / quadrantArcRadius)
+
+        let result = cx + Math.cos(angle + Math.PI) * quadrantArcRadius
+
+        console.log("[quadrantLeftArcXAt]", JSON.stringify({y, angle, result}))
+
+        return result
     }
 }
