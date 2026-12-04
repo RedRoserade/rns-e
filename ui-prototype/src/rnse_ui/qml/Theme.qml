@@ -154,6 +154,9 @@ QtObject {
     readonly property int fontSizeBody: 20
 
     // Quadrants
+
+    readonly property int quadrantArcThickness: 5
+
     readonly property int quadrantLabelFontSize: 18
 
     readonly property color quadrantChipBackground: surface2

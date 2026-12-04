@@ -16,9 +16,6 @@ Item {
         Active = 3
     }
 
-    required property real radius
-    required property real thickness
-    required property real indicatorThickness
     required property int corner
 
     readonly property string quadrantState: {
@@ -37,23 +34,55 @@ Item {
 
     readonly property int quadrantVerticalSpacing: Theme.quadrantChipVerticalInset
 
-    readonly property int quadrantHeight: arc.height - (arc.quadrantVerticalSpacing * 2) - (Theme.quadrantChipHeight + Theme.quadrantChipVerticalInset)
+    height: Geometry.quadrantHeight
+    width: Geometry.quadrantWidth
 
-    readonly property real arcAngle: Math.asin(arc.quadrantHeight / radius)
-    readonly property real arcAngleDegrees: (arcAngle * 180) / Math.PI
+    readonly property bool isOnRight: arc.corner === Geometry.Corner.BottomRight || arc.corner === Geometry.Corner.TopRight
+    readonly property bool isOnTop: arc.corner === Geometry.Corner.TopLeft || arc.corner === Geometry.Corner.TopRight
 
-    width: radius - (radius * Math.cos(arcAngle)) + thickness
 
-    readonly property bool flipX: corner == Geometry.Corner.TopLeft || corner == Geometry.Corner.BottomLeft
-    readonly property bool flipY: corner == Geometry.Corner.BottomRight || corner == Geometry.Corner.BottomLeft
+    readonly property real sweepAngle: Geometry.toDegrees(
+        Math.asin(
+            (Geometry.quadrantHeight - Geometry.chipHeight - (Geometry.quadrantVerticalSpacing * 2) - Theme.quadrantChipVerticalInset)
+            / Geometry.quadrantArcRadius
+        )
+    )
 
-    readonly property real cx: Math.cos(arcAngle) * radius * -1
-    readonly property real cy: arc.height
+    readonly property real startAngle: {
+
+        let base = Geometry.toDegrees(
+            Math.asin(Geometry.quadrantVerticalSpacing / Geometry.quadrantArcRadius)
+        )
+
+        switch (arc.corner) {
+            case Geometry.Corner.BottomRight:
+                // Default orientation, no offset
+                return base
+            case Geometry.Corner.BottomLeft:
+                // Need to "flip" it over the X axis
+                return 180 - base - sweepAngle
+            case Geometry.Corner.TopLeft:
+                // Directly opposed to the default orientation
+                return base + 180
+            case Geometry.Corner.TopRight:
+                // Need to "flip" it over the Y axis
+                return (base * -1) - sweepAngle
+        }
+
+        console.log("[Quadrant] Unknown corner", arc.corner)
+        return base
+    }
+
+    readonly property real cx: arc.isOnRight ? 0 : arc.width
+    readonly property real cy: arc.isOnTop ? arc.height : 0
+
+    // Component.onCompleted: {
+    //     console.log("[Quadrant]", JSON.stringify({startAngle, sweepAngle, cx, cy, isOnRight, isOnTop, corner}))
+    // }
 
     Shape {
         preferredRendererType: Shape.CurveRenderer
 
-        // The indicator
         ShapePath {
 
             fillColor: "transparent"
@@ -65,7 +94,7 @@ Item {
                 }
             }
 
-            strokeWidth: arc.indicatorThickness
+            strokeWidth: Theme.quadrantArcThickness
             capStyle: ShapePath.RoundCap
 
             startX: 0
@@ -75,11 +104,11 @@ Item {
                 centerX: arc.cx
                 centerY: arc.cy
 
-                radiusX: arc.radius + arc.indicatorThickness / 2
-                radiusY: arc.radius + arc.indicatorThickness / 2
+                radiusX: Geometry.quadrantArcRadius
+                radiusY: Geometry.quadrantArcRadius
 
-                startAngle: arc.arcAngleDegrees * -1
-                sweepAngle: arc.arcAngleDegrees
+                startAngle: arc.startAngle
+                sweepAngle: arc.sweepAngle
             }
         }
 
@@ -95,16 +124,16 @@ Item {
             blurMax: 8
         }
 
-        transform: [
-            Scale {
-                xScale: arc.flipX ? -1 : 1
-                origin.x: arc.width / 2
-                yScale: arc.flipY ? -1 : 1
-                origin.y: arc.height / 2
-            },
-            Translate {
-                y: arc.quadrantVerticalSpacing * (arc.flipY ? 1 : -1)
-            }
-        ]
+        // transform: [
+        //     Scale {
+        //         xScale: arc.flipX ? -1 : 1
+        //         origin.x: arc.width / 2
+        //         yScale: arc.flipY ? -1 : 1
+        //         origin.y: arc.height / 2
+        //     },
+        //     Translate {
+        //         y: arc.quadrantVerticalSpacing * (arc.flipY ? 1 : -1)
+        //     }
+        // ]
     }
 }

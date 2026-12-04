@@ -60,6 +60,35 @@ Item {
 
     QuadrantArcs {}
 
+    // #region Guides
+
+    // Rectangle {
+    //     height: 1
+    //     anchors.left: parent.left
+    //     anchors.right: parent.right
+    //     anchors.verticalCenter: parent.verticalCenter
+    //     color: "blue"
+    // }
+
+    // Rectangle {
+    //     height: 1
+    //     anchors.left: parent.left
+    //     anchors.right: parent.right
+    //     anchors.verticalCenter: parent.verticalCenter
+    //     anchors.verticalCenterOffset: 5
+    //     color: "green"
+    // }
+
+    // Rectangle {
+    //     height: 1
+    //     anchors.left: parent.left
+    //     anchors.right: parent.right
+    //     anchors.bottom: parent.bottom
+    //     color: "blue"
+    // }
+
+    // #region Guides
+
     Item {
         id: contentArea
 

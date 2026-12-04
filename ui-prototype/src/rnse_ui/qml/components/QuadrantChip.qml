@@ -30,6 +30,8 @@ Rectangle {
         return "rest";
     }
 
+    visible: _chipState !== "disabled"
+
     readonly property var _stateTheme: Theme.chipStates[chip._chipState]
 
     readonly property color _glyphColor: _stateTheme.glyphColor
@@ -55,8 +57,8 @@ Rectangle {
         return 0;
     }
 
+        height: Geometry.chipHeight
         implicitWidth: chipContents.implicitWidth
-        implicitHeight: chipContents.implicitHeight
 
         radius: 12
         border.width: 1
