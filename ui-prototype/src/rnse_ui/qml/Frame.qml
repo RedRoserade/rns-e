@@ -126,12 +126,7 @@ Item {
 
     Item {
         id: contentArea
-
-        x: frame.horizontalArcIntersectionLeft
-        y: frame.panelTop + 1
-
-        width: frame.width - 2 * x
-        height: frame.panelBottom - frame.panelTop - 2
+        anchors.fill: parent
     }
 
     QuadrantChips {}

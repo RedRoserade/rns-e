@@ -27,6 +27,9 @@ QtObject {
 
     readonly property int chipHeight: 40
 
+    readonly property int contentAreaVerticalMargin: chipHeight + Theme.quadrantChipVerticalInset * 2
+    readonly property real contentAreaHorizontalMargin: quadrantLeftArcXAt(contentAreaVerticalMargin) + Theme.quadrantChipHorizontalInset
+
     enum Corner {
         TopLeft = 0,
         TopRight = 1,
@@ -46,7 +49,7 @@ QtObject {
 
         let result = cx + Math.cos(angle) * quadrantArcRadius
 
-        console.log("[quadrantRightArcXAt]", JSON.stringify({y, angle, result}))
+        // console.log("[quadrantRightArcXAt]", JSON.stringify({y, angle, result}))
 
         return result
     }
@@ -59,7 +62,7 @@ QtObject {
 
         let result = cx + Math.cos(angle + Math.PI) * quadrantArcRadius
 
-        console.log("[quadrantLeftArcXAt]", JSON.stringify({y, angle, result}))
+        // console.log("[quadrantLeftArcXAt]", JSON.stringify({y, angle, result}))
 
         return result
     }

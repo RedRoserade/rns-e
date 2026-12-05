@@ -36,7 +36,7 @@ QtObject {
             "fill": "#2a1406",
             "arcRest": "#3a1a08",
             "textOnAccent": "#1a0800",
-            "rowHighlightAlpha": 14
+            "rowHighlightAlpha": 0.14
         })
 
     readonly property var _blueAccent: ({
@@ -45,7 +45,7 @@ QtObject {
             "fill": "#0f2a36",
             "arcRest": "#0d3a4c",
             "textOnAccent": "#00151f",
-            "rowHighlightAlpha": 14
+            "rowHighlightAlpha": 0.14
         })
 
     readonly property var _greenAccent: ({
@@ -54,7 +54,7 @@ QtObject {
             "fill": "#132a05",
             "arcRest": "#1d4200",
             "textOnAccent": "#0b1a00",
-            "rowHighlightAlpha": 12
+            "rowHighlightAlpha": 0.12
         })
 
     readonly property var _redAccent: ({
@@ -64,7 +64,7 @@ QtObject {
             "fill": "#2a1406",
             "arcRest": "#3a1a08",
             "textOnAccent": "#1a0800",
-            "rowHighlightAlpha": 14
+            "rowHighlightAlpha": 0.14
         })
 
     readonly property var functionAccents: ({
@@ -84,7 +84,7 @@ QtObject {
     readonly property color textOnAccent: functionAccents[Ui.function].textOnAccent
     readonly property color arcRest: functionAccents[Ui.function].arcRest
 
-    readonly property color listItemHighlight: Qt.rgba(accent.r, accent.g, accent.b, functionAccents[Ui.function])
+    readonly property color listItemHighlight: Qt.rgba(accent.r, accent.g, accent.b, functionAccents[Ui.function].rowHighlightAlpha)
 
     readonly property color background: "#000000"
 

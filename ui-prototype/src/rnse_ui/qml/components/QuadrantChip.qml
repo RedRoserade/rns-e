@@ -105,9 +105,11 @@ Rectangle {
             Text {
                 id: chipLabel
 
+
                 text: chip._labelText
                 color: chip._labelColor
 
+                font.family: Theme.fontFamily
                 font.pixelSize: Theme.quadrantLabelFontSize
 
                 anchors.verticalCenter: chipContents.verticalCenter
