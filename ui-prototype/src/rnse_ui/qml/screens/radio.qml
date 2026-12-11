@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -5,14 +7,17 @@ import QtQuick.Controls
 import ".."
 import "../components/"
 
-ContentArea {
-
-    id: contentArea
+Item {
 
     ListView {
+        id: contentArea
+
         anchors.fill: parent
 
-        // anchors.rightMargin: Geometry.quadrantLeftArcXAt(Geometry.contentAreaVerticalMargin) * -1
+        anchors.topMargin: Geometry.contentAreaVerticalMargin
+        anchors.bottomMargin: Geometry.contentAreaVerticalMargin
+        anchors.leftMargin: Geometry.contentAreaHorizontalMargin
+        anchors.rightMargin: Geometry.contentAreaHorizontalMargin
 
         model: ListModel {
             ListElement { name: "Antena 1"; selected: false }
@@ -22,18 +27,6 @@ ContentArea {
             ListElement { name: "RFM"; selected: false }
             ListElement { name: "Rádio Comercial"; selected: false }
             ListElement { name: "Cidade FM"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
-            ListElement { name: "Rádio Mértola"; selected: false }
             ListElement { name: "Rádio Mértola"; selected: false }
         }
 
@@ -70,7 +63,7 @@ ContentArea {
                 id: indicatorLine
                 visible: selected
                 height: 2
-                width: Math.abs(arcLocalX)
+                width: Math.abs(radioListItem.arcLocalX)
                 anchors.right: radioListItemContents.left
                 anchors.verticalCenter: radioListItemContents.verticalCenter
                 color: Theme.accent
@@ -81,7 +74,7 @@ ContentArea {
                 width: 14
                 height: 14
 
-                x: arcLocalX
+                x: radioListItem.arcLocalX
 
                 preferredRendererType: Shape.CurveRenderer
                 anchors.verticalCenter: indicatorLine.verticalCenter
@@ -110,8 +103,6 @@ ContentArea {
                 width: contentArea.width / 2
                 radius: 10
 
-                anchors.leftMargin: -16
-
                 color: radioListItem.selected ? Theme.listItemHighlight : "transparent"
                 border.color: radioListItem.selected ? Theme.accent : "transparent"
                 border.width: radioListItem.selected ? 2 : 0
@@ -132,96 +123,10 @@ ContentArea {
             }
         }
 
-        ScrollBar.vertical: ScrollBar {
-            active: false
-            interactive: false
-
-
-            id: scrollBar
-
-            contentItem: Shape {
-                id: scrollBarContent
-
-                readonly property real startY: {
-                    let value = scrollBar.position * contentArea.height
-                    console.log("[scrollBar.startY]", value)
-                    return value
-                }
-
-                readonly property real actualHeight: {
-                    let value = scrollBar.size * contentArea.height
-
-                    console.log("[scrollBar.actualHeight]", value)
-
-                    return value
-                }
-
-                readonly property real startAngle: {
-                    let relativeY = startY - (contentArea.height / 2)
-
-                    let angle = Geometry.toDegrees(
-                        Math.asin(relativeY / Geometry.quadrantArcRadius)
-                    )
-
-                    console.log("[scrollBar.startAngle]", relativeY, angle)
-
-                    return angle
-                }
-
-                readonly property real sweepAngle: {
-                    let angle = Geometry.toDegrees(
-                        Math.asin(actualHeight / Geometry.quadrantArcRadius)
-                    )
-
-                    console.log("[scrollBar.sweepAngle]",angle)
-
-                    return angle
-                }
-
-                preferredRendererType: Shape.CurveRenderer
-
-                ShapePath {
-                    strokeColor: Theme.accentTextOnBackground
-                    strokeWidth: 2
-                    fillColor: "transparent"
-
-                    // startY: scrollBarContent.startY
-
-                    // PathLine {
-                    //     relativeY: scrollBarContent.actualHeight
-                    // }
-
-                    PathAngleArc {
-                        centerX: Geometry.width / 2
-                        centerY: (Geometry.height - (Geometry.contentAreaVerticalMargin * 2)) / 2
-
-                        radiusX: Geometry.quadrantArcRadius
-                        radiusY: Geometry.quadrantArcRadius
-
-                        startAngle: scrollBarContent.startAngle
-                        sweepAngle: scrollBarContent.sweepAngle
-                    }
-
-                    // PathAngleArc {
-                    //     centerX: 0
-                    //     centerY: 0
-                    //     radiusX: 7
-                    //     radiusY: scrollBarContent.actualHeight / 2
-                    //     startAngle: 0
-                    //     sweepAngle: 360
-                    // }
-                }
-            }
-
-            // contentItem: Rectangle {
-            //     id:contentItem_rect2
-            //     implicitHeight: 5
-            //     implicitWidth: 5
-            //     radius: 5
-            //     color: "red"
-            // }
-        }
+        ScrollBar.vertical: ScrollBar { id: scrollBar }
     }
+
+    ScrollBarArc { scrollBar: scrollBar }
 
     // GridLayout {
     //     anchors.verticalCenter: parent.verticalCenter

@@ -61,38 +61,7 @@ Item {
     QuadrantArcs {}
 
     // DEBUG
-    Repeater {
-        id: debugArcAt
 
-        model: [30, 60, 100, 240, 300, 400]
-
-        Item {
-            required property int modelData
-            // visible: false
-
-            Rectangle {
-
-                height: 4
-                width: 4
-
-                color: "green"
-
-                y: modelData
-                x: Geometry.quadrantRightArcXAt(modelData) - 2
-            }
-
-            Rectangle {
-
-                height: 4
-                width: 4
-
-                color: "red"
-
-                y: modelData
-                x: Geometry.quadrantLeftArcXAt(modelData) - 2
-            }
-        }
-    }
 
 
     // #region Guides
@@ -129,5 +98,9 @@ Item {
         anchors.fill: parent
     }
 
+
+
     QuadrantChips {}
+
+    DebugGuides {}
 }

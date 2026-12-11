@@ -28,7 +28,9 @@ QtObject {
     readonly property int chipHeight: 40
 
     readonly property int contentAreaVerticalMargin: chipHeight + Theme.quadrantChipVerticalInset * 2
-    readonly property real contentAreaHorizontalMargin: quadrantLeftArcXAt(contentAreaVerticalMargin) + Theme.quadrantChipHorizontalInset
+    readonly property real contentAreaHorizontalMargin: quadrantLeftArcXAt(contentAreaVerticalMargin)
+
+    readonly property int contentAreaSafeHeight: height - (contentAreaVerticalMargin * 2)
 
     enum Corner {
         TopLeft = 0,
