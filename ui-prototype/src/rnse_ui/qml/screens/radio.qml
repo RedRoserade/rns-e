@@ -9,6 +9,8 @@ import "../components/"
 
 Item {
 
+    ScreenTitle { text: "Radio FM" }
+
     ListView {
         id: contentArea
 

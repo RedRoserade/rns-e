@@ -39,6 +39,7 @@ class UiState(QObject):
     def __init__(self, navigator: Navigator | None = None) -> None:
         super().__init__()
         self._nav = navigator or Navigator()
+        self._show_debug_guides = True
 
     @Slot(str)
     def dispatch(self, value: str) -> None:
@@ -47,6 +48,9 @@ class UiState(QObject):
             self.knobRotated.emit(_KNOB[event])
         elif event is PanelEvent.KNOB_PRESS:
             self.knobPressed.emit()
+        elif event is PanelEvent.DEBUG:
+            self._show_debug_guides = not self._show_debug_guides
+            self.changed.emit()
         else:
             before = (self._nav.function, self._nav.screen, self._nav.active_corner)
             self._nav.handle(event)
@@ -90,3 +94,7 @@ class UiState(QObject):
         if not qml.exists():
             qml = SCREENS_DIR / "Placeholder.qml"
         return QUrl.fromLocalFile(str(qml))
+
+    @Property(bool, notify=changed)
+    def showDebugGuides(self) -> bool:
+        return self._show_debug_guides

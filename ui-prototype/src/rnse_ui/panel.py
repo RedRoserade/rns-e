@@ -45,6 +45,8 @@ class PanelEvent(StrEnum):
     VOLUME_UP = "volume_knob_cw"
     VOLUME_DOWN = "volume_knob_ccw"
 
+    DEBUG = "debug"
+
 
 FUNCTION_BUTTONS = (
     PanelEvent.RADIO,
@@ -75,6 +77,7 @@ KEYBOARD_MAP: dict[Qt.Key, PanelEvent] = {
     Qt.Key.Key_F6: PanelEvent.INFO,
     Qt.Key.Key_F7: PanelEvent.CAR,
     Qt.Key.Key_F8: PanelEvent.SETUP,
+    Qt.Key.Key_F12: PanelEvent.DEBUG,
     # Q/E/Z/C sit at the corners of the left hand, like the buttons round the knob
     Qt.Key.Key_Q: PanelEvent.TOP_LEFT,
     Qt.Key.Key_E: PanelEvent.TOP_RIGHT,

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Layouts
+import Rnse
 
 import "components/"
 
@@ -102,5 +103,7 @@ Item {
 
     QuadrantChips {}
 
-    DebugGuides {}
+    DebugGuides {
+        visible: Ui.showDebugGuides
+    }
 }
